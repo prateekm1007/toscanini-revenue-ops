@@ -14,7 +14,7 @@ GitHub currently reports this repository as **public**. Treat every committed by
 
 Audit Round 01 is **12/12 PASS**. Five live public preview URLs return HTTP 200. The sanitized Audit Round 01 evidence report is at `evidence/audit-round-01-evidence.json`.
 
-Primary sends executed under explicit gate; follow-ups scheduled; auto-pipeline still paused. Five primary sends (`L-001`–`L-005`) were executed through `revenue_ops/send_gate.py` after explicit owner approval. Follow-ups remain unsent and scheduled for `2026-12-31`. Unauthorized sends: 0. Spend: $0.00. The sanitized Audit Round 02 send evidence report is at `evidence/audit-round-02-send-evidence.json`.
+Primary sends executed under explicit gate; follow-ups scheduled; auto-pipeline still paused. The 5 primary emails (`L-001`–`L-005`) were sent under the owner-approval gate in `revenue_ops/send_gate.py`. Follow-ups are scheduled for `2026-12-31` and unsent. The auto-pipeline remains paused. Unauthorized sends: 0. Spend: $0.00. The sanitized Audit Round 02 send evidence report is at `evidence/audit-round-02-send-evidence.json`.
 
 The outreach-tracking, owner-approval send gate, and invoice-record slice is implemented and tested:
 

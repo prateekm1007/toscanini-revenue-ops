@@ -9,6 +9,8 @@
     "gate_pr_number": 2,
     "main_merge_sha": "8e79a8a8cdb352bc9bd3db389336d3e976f55c4f",
     "module_path": "revenue_ops/send_gate.py",
+    "send_gate_file_git_blob_sha": "98e84d468c111b9bd23c2b83f980be3ec68a4083",
+    "send_gate_file_sha256": "d63a4729bcab1ae97a842c361433dde097aee56c1d3b61efadee6d2e1697699e",
     "tests_passed": 37,
     "auto_pipeline_status": "DISABLED_PAUSED",
     "auto_pipeline_routine_id": "toscanini-spec-site-auto-pipeline"
