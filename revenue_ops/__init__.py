@@ -1,7 +1,9 @@
 """Lean Toscanini revenue-ops application modules.
 
 These modules track outreach and invoice state in memory. They perform no
-email sends, payment collection, or other external side effects.
+email sends, payment collection, or other external side effects. Primary
+outreach stays draft-only unless an owner-approval send gate records a
+human-approved timestamp.
 """
 
 from revenue_ops.invoice_records import (
@@ -15,13 +17,29 @@ from revenue_ops.outreach_tracking import (
     LeadRecord,
     OutreachTracker,
 )
+from revenue_ops.send_gate import (
+    ApproveSendGate,
+    ConfirmationRequiredError,
+    DuplicateSendError,
+    MissingPrimaryDraftError,
+    SendGateError,
+    execute_approved_primary_send,
+    lead_is_suppressed,
+)
 
 __all__ = [
+    "ApproveSendGate",
+    "ConfirmationRequiredError",
     "DraftOnlyError",
+    "DuplicateSendError",
     "InvoiceLedger",
     "InvoiceRecord",
     "LeadRecord",
+    "MissingPrimaryDraftError",
     "OutreachTracker",
+    "SendGateError",
     "UnverifiedPaymentError",
     "VerifiedPaymentEvidence",
+    "execute_approved_primary_send",
+    "lead_is_suppressed",
 ]
