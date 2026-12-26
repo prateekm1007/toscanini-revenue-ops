@@ -1,0 +1,332 @@
+{
+  "audit_round": "01-CLOSURE-FINAL",
+  "generated_at_utc": "2026-12-26T12:04:00Z",
+  "generated_at_ist": "2026-12-26 17:34 IST",
+  "overall_status": "COMPLETE_12_OF_12_PASS",
+  "operation_mode": "DRAFT_ONLY_ZERO_SEND",
+  "auto_send_status": {
+    "status": "DISABLED_PAUSED",
+    "routine_id": "toscanini-spec-site-auto-pipeline",
+    "last_run": null,
+    "verified_at_ist": "2026-12-26 17:34 IST",
+    "verification": "Live-checked via ListRoutines (lastRun: null) and explicitly paused via UpdateRoutine (reason: user_asked)."
+  },
+  "canonical_artifacts": {
+    "google_doc": {
+      "title": "Master Spec-Site and SEO/AEO Prompt for Bobo",
+      "id": "1Wy1m7nKdKhTJaPWckJ3HK4zUYLy_NYZ4HrbROruDvk4",
+      "duplicates_found": 0
+    },
+    "google_sheet": {
+      "title": "Spec Site Pipeline",
+      "id": "1YtK776gy0jmbBV38r13dN6jTvtTFQGSvznczJDRhbPg",
+      "tab": "Pipeline",
+      "columns": 15,
+      "lead_row_count": 5,
+      "status_value": "Draft Ready (G1-G12 PASS)",
+      "duplicates_found": 0
+    }
+  },
+  "verified_business_footer": {
+    "signature": "Toscanini",
+    "postal_address": "Toscanini, P-4, Gaurav Adhikari Housing Samiti, C 58/6, Sector 62, Noida, Uttar Pradesh, 201301",
+    "opt_out_line": "Reply 'remove' and I'll delete the preview and won't follow up.",
+    "owner_confirmed": true,
+    "confirmed_at_ist": "2026-12-26 17:15 IST"
+  },
+  "public_previews": [
+    {
+      "lead_id": "L-001",
+      "business_name": "Little House Dentistry",
+      "city": "Austin, TX",
+      "country": "USA",
+      "pricing_tier": "Tier 1 ($499 USD)",
+      "public_email": "littlehousedentistry@gmail.com",
+      "url": "https://toscanini-previews.apps.grok.bot/little-house-dentistry",
+      "http_status": 200,
+      "redirects": 0,
+      "title": "Little House Dentistry | Preview concept",
+      "bytes": 8934,
+      "served_sha256": "6a6e502eb3b43f58e1154eb34b35fe8ad2dcb4860dbd95c8b0c3b1ef85aaecba",
+      "local_sha256": "8ae173fcd381a7d2778ee7f642749ce455cea7e1bd1e9e758f376352624fbbd2",
+      "mobile_390px_pass": true,
+      "desktop_1366px_pass": true,
+      "console_errors": 0,
+      "sign_in_gate_markers": 0
+    },
+    {
+      "lead_id": "L-002",
+      "business_name": "James G. McGee, DDS",
+      "city": "Austin, TX",
+      "country": "USA",
+      "pricing_tier": "Tier 1 ($499 USD)",
+      "public_email": "office@southlamardental.com",
+      "url": "https://toscanini-previews.apps.grok.bot/james-g-mcgee-dds",
+      "http_status": 200,
+      "redirects": 0,
+      "title": "James G. McGee, DDS | Preview concept",
+      "bytes": 8304,
+      "served_sha256": "e9e6a8c875f5bd71932cf9c40e16f0375420d59784de59973ab19fb9c28727f1",
+      "local_sha256": "c187265f47f3e5cc8be95bcb70442d7f7fed6bfaa1bcb49e97ba3c56b1d882fe",
+      "mobile_390px_pass": true,
+      "desktop_1366px_pass": true,
+      "console_errors": 0,
+      "sign_in_gate_markers": 0
+    },
+    {
+      "lead_id": "L-003",
+      "business_name": "Western Trails Dental",
+      "city": "Austin, TX",
+      "country": "USA",
+      "pricing_tier": "Tier 1 ($499 USD)",
+      "public_email": "wtdpatients@gmail.com",
+      "url": "https://toscanini-previews.apps.grok.bot/western-trails-dental",
+      "http_status": 200,
+      "redirects": 0,
+      "title": "Western Trails Dental | Preview concept",
+      "bytes": 8798,
+      "served_sha256": "1fa5504be49d7a5a3bed4b7c0564e71a09e006fe12dd7891c715de243296a4cd",
+      "local_sha256": "48255bc50256fb6895d632c2439e6e50b004f815cc8eb1b2c99666aa72b14674",
+      "mobile_390px_pass": true,
+      "desktop_1366px_pass": true,
+      "console_errors": 0,
+      "sign_in_gate_markers": 0
+    },
+    {
+      "lead_id": "L-004",
+      "business_name": "Denver Family Dentistry",
+      "city": "Denver, CO",
+      "country": "USA",
+      "pricing_tier": "Tier 1 ($499 USD)",
+      "public_email": "info@denverfamilydentistry.com",
+      "url": "https://toscanini-previews.apps.grok.bot/denver-family-dentistry",
+      "http_status": 200,
+      "redirects": 0,
+      "title": "Denver Family Dentistry | Preview concept",
+      "bytes": 8413,
+      "served_sha256": "581a79b37fe3f46e0b99464de1ab30cfdd05e8cc16087e8108634646a9dda394",
+      "local_sha256": "d257d76708cb2bd323359571a73ae3fd7cf6f71c69f2efded03e29354432f66f",
+      "mobile_390px_pass": true,
+      "desktop_1366px_pass": true,
+      "console_errors": 0,
+      "sign_in_gate_markers": 0
+    },
+    {
+      "lead_id": "L-005",
+      "business_name": "Stamm Dental Wellness",
+      "city": "Denver, CO",
+      "country": "USA",
+      "pricing_tier": "Tier 1 ($499 USD)",
+      "public_email": "stammdental04@gmail.com",
+      "url": "https://toscanini-previews.apps.grok.bot/stamm-dental-wellness",
+      "http_status": 200,
+      "redirects": 0,
+      "title": "Stamm Dental Wellness | Preview concept",
+      "bytes": 8867,
+      "served_sha256": "0d0beea48f76f4c28765dce9ab4985240cdb5ae1faf87428c528931d655100e3",
+      "local_sha256": "40fbfdf8837edbb18fb8d2a2352c2cf72a2183b03e20e8c652492b51ad1685a1",
+      "mobile_390px_pass": true,
+      "desktop_1366px_pass": true,
+      "console_errors": 0,
+      "sign_in_gate_markers": 0
+    }
+  ],
+  "gmail_drafts": [
+    {
+      "lead_id": "L-001",
+      "type": "primary",
+      "draft_id": "r8632841504132929006",
+      "to": "littlehousedentistry@gmail.com",
+      "label": "DRAFT",
+      "word_count": 104,
+      "under_110_words": true,
+      "live_preview_link_verified": true,
+      "verified_noida_address_present": true,
+      "opt_out_present": true,
+      "placeholder_remaining": false
+    },
+    {
+      "lead_id": "L-001",
+      "type": "follow_up",
+      "draft_id": "r-9133252579618352496",
+      "to": "littlehousedentistry@gmail.com",
+      "label": "DRAFT",
+      "word_count": 85,
+      "under_110_words": true,
+      "follow_up_scheduled_date": "2026-12-31",
+      "live_preview_link_verified": true,
+      "verified_noida_address_present": true,
+      "opt_out_present": true,
+      "placeholder_remaining": false
+    },
+    {
+      "lead_id": "L-002",
+      "type": "primary",
+      "draft_id": "r-4618606218399259152",
+      "to": "office@southlamardental.com",
+      "label": "DRAFT",
+      "word_count": 92,
+      "under_110_words": true,
+      "live_preview_link_verified": true,
+      "verified_noida_address_present": true,
+      "opt_out_present": true,
+      "placeholder_remaining": false
+    },
+    {
+      "lead_id": "L-002",
+      "type": "follow_up",
+      "draft_id": "r-763665984657048182",
+      "to": "Office@southlamardental.com",
+      "label": "DRAFT",
+      "word_count": 82,
+      "under_110_words": true,
+      "follow_up_scheduled_date": "2026-12-31",
+      "live_preview_link_verified": true,
+      "verified_noida_address_present": true,
+      "opt_out_present": true,
+      "placeholder_remaining": false
+    },
+    {
+      "lead_id": "L-003",
+      "type": "primary",
+      "draft_id": "r-1638419729194842874",
+      "to": "wtdpatients@gmail.com",
+      "label": "DRAFT",
+      "word_count": 95,
+      "under_110_words": true,
+      "live_preview_link_verified": true,
+      "verified_noida_address_present": true,
+      "opt_out_present": true,
+      "placeholder_remaining": false
+    },
+    {
+      "lead_id": "L-003",
+      "type": "follow_up",
+      "draft_id": "r-1818221573506835508",
+      "to": "wtdpatients@gmail.com",
+      "label": "DRAFT",
+      "word_count": 85,
+      "under_110_words": true,
+      "follow_up_scheduled_date": "2026-12-31",
+      "live_preview_link_verified": true,
+      "verified_noida_address_present": true,
+      "opt_out_present": true,
+      "placeholder_remaining": false
+    },
+    {
+      "lead_id": "L-004",
+      "type": "primary",
+      "draft_id": "r-2463708531258947668",
+      "to": "info@denverfamilydentistry.com",
+      "label": "DRAFT",
+      "word_count": 93,
+      "under_110_words": true,
+      "live_preview_link_verified": true,
+      "verified_noida_address_present": true,
+      "opt_out_present": true,
+      "placeholder_remaining": false
+    },
+    {
+      "lead_id": "L-004",
+      "type": "follow_up",
+      "draft_id": "r-3826883931762694370",
+      "to": "info@denverfamilydentistry.com",
+      "label": "DRAFT",
+      "word_count": 85,
+      "under_110_words": true,
+      "follow_up_scheduled_date": "2026-12-31",
+      "live_preview_link_verified": true,
+      "verified_noida_address_present": true,
+      "opt_out_present": true,
+      "placeholder_remaining": false
+    },
+    {
+      "lead_id": "L-005",
+      "type": "primary",
+      "draft_id": "r-1851726130841501477",
+      "to": "stammdental04@gmail.com",
+      "label": "DRAFT",
+      "word_count": 97,
+      "under_110_words": true,
+      "live_preview_link_verified": true,
+      "verified_noida_address_present": true,
+      "opt_out_present": true,
+      "placeholder_remaining": false
+    },
+    {
+      "lead_id": "L-005",
+      "type": "follow_up",
+      "draft_id": "r-4801864458835305497",
+      "to": "stammdental04@gmail.com",
+      "label": "DRAFT",
+      "word_count": 85,
+      "under_110_words": true,
+      "follow_up_scheduled_date": "2026-12-31",
+      "live_preview_link_verified": true,
+      "verified_noida_address_present": true,
+      "opt_out_present": true,
+      "placeholder_remaining": false
+    }
+  ],
+  "zero_send_confirmation": {
+    "verified_at_ist": "2026-12-26 17:32 IST",
+    "sent_to_pipeline_leads": 0,
+    "sent_matching_website_preview": 0,
+    "all_folder_pipeline_messages": 10,
+    "all_folder_labels": {
+      "DRAFT": 10,
+      "SENT": 0
+    },
+    "total_spend_usd": 0.0
+  },
+  "gates_summary": {
+    "G1": {
+      "status": "PASS",
+      "summary": "Canonical Google Doc updated in place with 4-tier pricing ($100 floor), payment rails, and verified footer; 0 duplicates."
+    },
+    "G2": {
+      "status": "PASS",
+      "summary": "All 5 local HTML previews verified with SHA-256 hashes and mobile-first responsive markup."
+    },
+    "G3": {
+      "status": "PASS",
+      "summary": "All 5 public HTTPS URLs on toscanini-previews.apps.grok.bot return HTTP 200 (0 redirects), correct clinic titles, and clean 390px/1366px renders."
+    },
+    "G4": {
+      "status": "PASS",
+      "summary": "All 10 Gmail drafts updated with live preview links, verified Noida address, opt-out line, Tier 1 $499 USD wording, and <110 words."
+    },
+    "G5": {
+      "status": "PASS",
+      "summary": "All 5 follow-up drafts scheduled for 2026-12-31 with unique lead IDs and reply/opt-out/payment suppression rules."
+    },
+    "G6": {
+      "status": "PASS",
+      "summary": "Canonical Spec Site Pipeline Sheet normalized to 15 columns with 5 verified public URLs and Draft Ready (G1-G12 PASS) status; 0 duplicates."
+    },
+    "G7": {
+      "status": "PASS",
+      "summary": "Zero emails sent verified across Gmail in:sent and all-folder searches; auto-pipeline routine paused."
+    },
+    "G8": {
+      "status": "PASS",
+      "summary": "Zero unauthorized spend ($0.00); no domain purchases, paid hosting, or form submissions."
+    },
+    "G9": {
+      "status": "PASS",
+      "summary": "No fabricated reviews, credentials, prices, phone numbers, or customer claims across previews and drafts."
+    },
+    "G10": {
+      "status": "PASS",
+      "summary": "Physical business footer confirmed by Owner and applied consistently across Doc and all 10 drafts."
+    },
+    "G11": {
+      "status": "PASS",
+      "summary": "Track 2 (Weekly SEO & AEO Audit) remains paused as DATA MISSING with 0 verified GSC properties."
+    },
+    "G12": {
+      "status": "PASS",
+      "summary": "Machine-readable evidence report compiled, sanitized of extra PII and credentials, and verified for all 12 gates."
+    }
+  }
+}
