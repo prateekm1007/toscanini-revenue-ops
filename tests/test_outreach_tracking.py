@@ -130,3 +130,14 @@ def test_follow_up_suppressed_on_reply_opt_out_or_payment(
     assert tracker.scheduled_follow_ups() == ()
     with pytest.raises(SuppressedError):
         tracker.schedule_follow_up("SYN-001", date(2026, 12, 31))
+
+
+def test_follow_up_suppressed_on_hard_bounce(tracker: OutreachTracker) -> None:
+    tracker.record_lead(**SYNTHETIC_LEAD)
+    tracker.schedule_follow_up("SYN-001", date(2026, 12, 31))
+    suppressed = tracker.record_bounce("SYN-001")
+    assert suppressed.follow_up_status == "suppressed"
+    assert suppressed.suppression_reason == "hard_bounce"
+    assert tracker.scheduled_follow_ups() == ()
+    with pytest.raises(SuppressedError):
+        tracker.schedule_follow_up("SYN-001", date(2026, 12, 31))

@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 
 import pytest
 
+from revenue_ops.mx_check import MxCheckFailedError, MxLookupResult
 from revenue_ops.outreach_tracking import NotFoundError, OutreachTracker, SuppressedError
 from revenue_ops.send_gate import (
     ApproveSendGate,
@@ -11,6 +12,7 @@ from revenue_ops.send_gate import (
     SendGateError,
     execute_approved_primary_send,
 )
+from tests.mx_fakes import PASSING_MX_RESOLVER, StaticMxResolver
 
 
 SYNTHETIC_LEAD = {
@@ -39,6 +41,7 @@ def _send(tracker: OutreachTracker, **overrides):
         "sent_at": SENT_AT,
         "explicit_approval": True,
         "confirmation_token": CONFIRMATION,
+        "mx_resolver": PASSING_MX_RESOLVER,
     }
     payload.update(overrides)
     return execute_approved_primary_send(**payload)
@@ -145,7 +148,7 @@ def test_duplicate_send_prevention(tracker: OutreachTracker) -> None:
 
 
 def test_approve_send_gate_method_records_sent_at(tracker: OutreachTracker) -> None:
-    gate = ApproveSendGate(tracker)
+    gate = ApproveSendGate(tracker, mx_resolver=PASSING_MX_RESOLVER)
     recorded = gate.authorize_and_record_send(
         "SYN-001",
         SENT_AT,
@@ -160,3 +163,31 @@ def test_naive_sent_at_rejected(tracker: OutreachTracker) -> None:
     with pytest.raises(SendGateError):
         _send(tracker, sent_at=datetime(2026, 12, 26, 12, 0))
     assert tracker.get_lead("SYN-001").sent_at is None
+
+
+def test_mx_precheck_failure_rejects_send_fail_closed(tracker: OutreachTracker) -> None:
+    calls: list[str] = []
+    resolver = StaticMxResolver(
+        {"example.test": MxLookupResult(rcode="NXDOMAIN")}
+    )
+    with pytest.raises(MxCheckFailedError):
+        _send(
+            tracker,
+            mx_resolver=resolver,
+            send_executor=lambda lead: calls.append(lead.lead_id),
+        )
+    lead = tracker.get_lead("SYN-001")
+    assert lead.sent_at is None
+    assert lead.send_approved is False
+    assert calls == []
+
+
+def test_hard_bounce_suppression_rejects_send(tracker: OutreachTracker) -> None:
+    tracker.record_bounce("SYN-001")
+    calls: list[str] = []
+    with pytest.raises(SuppressedError):
+        _send(tracker, send_executor=lambda lead: calls.append(lead.lead_id))
+    lead = tracker.get_lead("SYN-001")
+    assert lead.sent_at is None
+    assert lead.suppression_reason == "hard_bounce"
+    assert calls == []

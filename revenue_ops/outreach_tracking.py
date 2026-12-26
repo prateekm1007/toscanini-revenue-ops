@@ -18,7 +18,7 @@ from typing import Iterable
 
 
 DRAFT_TYPES = ("primary", "follow_up")
-SUPPRESSION_REASONS = ("reply", "opt_out", "verified_payment")
+SUPPRESSION_REASONS = ("reply", "opt_out", "verified_payment", "bounce", "hard_bounce")
 
 
 class OutreachError(ValueError):
@@ -203,6 +203,11 @@ class OutreachTracker:
 
     def record_opt_out(self, lead_id: str) -> LeadRecord:
         return self._suppress(lead_id, "opt_out", opted_out=True)
+
+    def record_bounce(self, lead_id: str, *, hard: bool = True) -> LeadRecord:
+        """Suppress follow-ups after a delivery-failure / bounce notice."""
+        reason = "hard_bounce" if hard else "bounce"
+        return self._suppress(lead_id, reason)
 
     def record_verified_payment(self, lead_id: str) -> LeadRecord:
         return self._suppress(lead_id, "verified_payment", payment_verified=True)

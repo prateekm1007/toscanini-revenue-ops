@@ -1,10 +1,10 @@
 """Lean Toscanini revenue-ops application modules.
 
-These modules track outreach, replies/opt-outs, and invoice state in memory.
-They perform no email sends, payment collection, or other external side
-effects. Primary outreach stays draft-only unless an owner-approval send
-gate records a human-approved timestamp. The reply monitor is on-demand
-and draft-only.
+These modules track outreach, replies/opt-outs/bounces, MX qualification,
+and invoice state in memory. They perform no email sends, payment
+collection, or other external side effects. Primary outreach stays
+draft-only unless an owner-approval send gate records a human-approved
+timestamp. The reply monitor is on-demand and draft-only.
 """
 
 from revenue_ops.invoice_records import (
@@ -12,6 +12,12 @@ from revenue_ops.invoice_records import (
     InvoiceRecord,
     UnverifiedPaymentError,
     VerifiedPaymentEvidence,
+)
+from revenue_ops.mx_check import (
+    MxCheckFailedError,
+    MxCheckResult,
+    check_email_mx,
+    qualify_lead_email,
 )
 from revenue_ops.outreach_tracking import (
     DraftOnlyError,
@@ -35,6 +41,8 @@ from revenue_ops.send_gate import (
     SendGateError,
     execute_approved_primary_send,
     lead_is_suppressed,
+    qualify_and_attach_draft,
+    qualify_lead_for_drafting,
 )
 
 __all__ = [
@@ -46,6 +54,8 @@ __all__ = [
     "InvoiceRecord",
     "LeadRecord",
     "MissingPrimaryDraftError",
+    "MxCheckFailedError",
+    "MxCheckResult",
     "OutreachTracker",
     "ReplyMonitor",
     "ReplyMonitorError",
@@ -56,7 +66,11 @@ __all__ = [
     "TrackedSentThread",
     "UnverifiedPaymentError",
     "VerifiedPaymentEvidence",
+    "check_email_mx",
     "execute_approved_primary_send",
     "lead_is_suppressed",
     "monitor_replies",
+    "qualify_and_attach_draft",
+    "qualify_lead_email",
+    "qualify_lead_for_drafting",
 ]
