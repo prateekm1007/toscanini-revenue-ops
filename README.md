@@ -12,7 +12,9 @@ GitHub currently reports this repository as **public**. Treat every committed by
 
 ## Current implementation status
 
-Audit Round 01 is **12/12 PASS**. Five live public preview URLs return HTTP 200. Ten Gmail drafts are ready in **draft-only** mode, with **zero sends** and the auto-pipeline **paused**. The sanitized evidence report is at `evidence/audit-round-01-evidence.json`.
+Audit Round 01 is **12/12 PASS**. Five live public preview URLs return HTTP 200. The sanitized Audit Round 01 evidence report is at `evidence/audit-round-01-evidence.json`.
+
+Primary sends executed under explicit gate; follow-ups scheduled; auto-pipeline still paused. Five primary sends (`L-001`–`L-005`) were executed through `revenue_ops/send_gate.py` after explicit owner approval. Follow-ups remain unsent and scheduled for `2026-12-31`. Unauthorized sends: 0. Spend: $0.00. The sanitized Audit Round 02 send evidence report is at `evidence/audit-round-02-send-evidence.json`.
 
 The outreach-tracking, owner-approval send gate, and invoice-record slice is implemented and tested:
 
@@ -20,7 +22,7 @@ The outreach-tracking, owner-approval send gate, and invoice-record slice is imp
 - `revenue_ops/send_gate.py` is the explicit owner-approval send gate. It requires `explicit_approval is True` and a non-empty confirmation token, rechecks that the lead exists, has a primary draft, and is not suppressed, then records `sent_at` through the tracker. Default mode stays draft-only; the gate never auto-sends.
 - `revenue_ops/invoice_records.py` stores invoice records and rejects any transition to `paid` unless verified payment evidence is present: payment rail, reference/receipt ID, verified timestamp, and verified amount.
 
-This slice does not deploy a database, send outreach, issue live invoices, collect payments, or deliver websites. The auto-pipeline remains paused.
+This slice does not deploy a database, issue live invoices, collect payments, or deliver websites. The auto-pipeline remains paused.
 
 ## Tests
 
