@@ -16,13 +16,14 @@ Audit Round 01 is **12/12 PASS**. Five live public preview URLs return HTTP 200.
 
 Primary sends executed under explicit gate; follow-ups scheduled; auto-pipeline still paused. The 5 primary emails (`L-001`–`L-005`) were sent under the owner-approval gate in `revenue_ops/send_gate.py`. Follow-ups are scheduled for `2026-12-31` and unsent. The auto-pipeline remains paused. Unauthorized sends: 0. Spend: $0.00. The sanitized Audit Round 02 send evidence report is at `evidence/audit-round-02-send-evidence.json`.
 
-The outreach-tracking, owner-approval send gate, and invoice-record slice is implemented and tested:
+The outreach-tracking, owner-approval send gate, reply/opt-out monitor, and invoice-record slice is implemented and tested:
 
 - `revenue_ops/outreach_tracking.py` records leads, primary/follow-up draft IDs, and follow-up due dates idempotently. `sent_at` is stored only after explicit approval. Follow-ups are suppressed on reply, opt-out, or verified payment. The module never sends email.
 - `revenue_ops/send_gate.py` is the explicit owner-approval send gate. It requires `explicit_approval is True` and a non-empty confirmation token, rechecks that the lead exists, has a primary draft, and is not suppressed, then records `sent_at` through the tracker. Default mode stays draft-only; the gate never auto-sends.
+- `revenue_ops/reply_monitor.py` is a draft-only, on-demand reply and opt-out monitor for tracked sent threads such as `L-001`–`L-005`. It inspects caller-supplied thread payloads (or a pluggable fetcher), ignores outbound owner messages, classifies inbound replies separately from opt-out language, and can call `OutreachTracker.record_reply` / `record_opt_out`. Dry-run mode (`apply_suppression=False`) returns an inspection result with zero tracker mutations. The module never sends email and never modifies Gmail, Sheets, or invoices.
 - `revenue_ops/invoice_records.py` stores invoice records and rejects any transition to `paid` unless verified payment evidence is present: payment rail, reference/receipt ID, verified timestamp, and verified amount.
 
-This slice does not deploy a database, issue live invoices, collect payments, or deliver websites. The auto-pipeline remains paused.
+This slice does not deploy a database, issue live invoices, collect payments, send follow-ups, or deliver websites. Follow-ups remain scheduled for `2026-12-31` and unsent. The auto-pipeline remains paused.
 
 ## Tests
 
@@ -33,8 +34,8 @@ python3 -m pytest
 
 ## Next 3 implementation steps
 
-1. Persist outreach-tracking, send-gate, and invoice records in managed PostgreSQL using `db/migrations/0001_initial_schema.sql` unique idempotency keys, without importing live customer rows into Git.
-2. Keep the auto-pipeline paused. Any future provider send must go through the owner-approval send gate, which rechecks suppression immediately before send and records `sent_at` only after a human-approved send.
+1. Keep the auto-pipeline paused and follow-ups unsent. Run the draft-only reply/opt-out monitor on demand against the tracked sent threads (`L-001`–`L-005`) before any follow-up, using dry-run inspection first and applying tracker suppression only from classified inbound replies or opt-outs.
+2. Persist outreach-tracking, send-gate, reply-monitor, and invoice records in managed PostgreSQL using `db/migrations/0001_initial_schema.sql` unique idempotency keys, without importing live customer rows into Git. Any future provider send must still go through the owner-approval send gate.
 3. Ingest verified payment evidence from approved rails (Wise, Skydo, UPI/NEFT) and allow invoice `paid` only from that evidence; run the unit tests in CI on every pull request.
 
 ## Start-up path
@@ -59,7 +60,7 @@ Current operating guidance: Tier 1 USD 499; Tier 2 USD 299–349; Tier 3 USD 199
 - `db/migrations/`: PostgreSQL DDL.
 - `docs/`: operating model, data boundaries, security, and implementation gates.
 - `evidence/`: sanitized audit evidence reports.
-- `revenue_ops/`: outreach-tracking, owner-approval send gate, and invoice-record modules.
+- `revenue_ops/`: outreach-tracking, owner-approval send gate, reply/opt-out monitor, and invoice-record modules.
 - `tests/`: unit tests with synthetic fixtures only.
 - `.env.example`: variable names only, no secrets.
 
