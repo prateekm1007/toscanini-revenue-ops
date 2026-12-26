@@ -34,6 +34,20 @@ python3 -m pip install pytest
 python3 -m pytest
 ```
 
+## Deliverability Notes
+
+Cold outreach stays Gmail-compatible only with strict list hygiene, short plain-text copy, low daily volume, and immediate suppression. Full operating notes are in [`docs/deliverability-notes.md`](docs/deliverability-notes.md).
+
+- Before drafting, run a DNS MX pre-check, use public B2B role emails only, and permanently suppress hard bounces (`5.1.1` / `5.1.2` / `5.7.1`). Keep bounce rate under 2%.
+- Keep copy plain-text, under 110 words, with one clean HTTPS preview link. No attachments, hidden open pixels, URL shorteners, or spam-trigger wording.
+- On personal Gmail, send about 15–25 vetted emails per day, spaced rather than burst-sent, and only through the fail-closed owner-approval send gate.
+- Use a human tone and a plain `Reply 'remove'...` opt-out. Run `reply_monitor` for replies, opt-outs, and bounce notices, and suppress immediately so follow-ups stop.
+- A custom secondary domain with SPF, 2048-bit DKIM, DMARC alignment, and a gradual 2–3 week ramp is future setup for volume above about 25/day.
+- Keep the preview host on clean HTTPS. CAN-SPAM and CASL need a physical postal address and opt-out. UK/EU GDPR and ePrivacy need public B2B role emails, opt-out, and no covert tracking pixels.
+- Prohibited: automated inbox warm-up networks or bots, purchased or scraped personal lists, hidden EU/UK open-tracking pixels without consent, and omitting opt-out instructions.
+
+This section is documentation only. It does not authorize sends.
+
 ## Next 3 implementation steps
 
 1. Keep the auto-pipeline paused and follow-ups unsent. Run the draft-only reply/opt-out monitor on demand against the tracked sent threads (`L-001`–`L-005`) before any follow-up, using dry-run inspection first and applying tracker suppression only from classified inbound replies or opt-outs.
@@ -60,7 +74,7 @@ Current operating guidance: Tier 1 USD 499; Tier 2 USD 299–349; Tier 3 USD 199
 ## Layout
 
 - `db/migrations/`: PostgreSQL DDL.
-- `docs/`: operating model, data boundaries, security, and implementation gates.
+- `docs/`: operating model, data boundaries, security, implementation gates, and deliverability notes.
 - `evidence/`: sanitized audit evidence reports.
 - `revenue_ops/`: outreach-tracking, owner-approval send gate, reply/opt-out monitor, and invoice-record modules.
 - `tests/`: unit tests with synthetic fixtures only.
