@@ -1,0 +1,40 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Customer data and local databases
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+data/
+customer-data/
+exports/
+backups/
+uploads/
+invoices/
+payment-evidence/
+
+# Generated/runtime output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+node_modules/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
